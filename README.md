@@ -29,19 +29,18 @@
    ```
 4. DAW でプラグインを再スキャンします。音源プラグインとして MPS Synth が、FX プラグインとして MPS FX が読み込まれます。
 
-zip にはほかに AI 用のスキル `mps-synth-plugin-skill.zip` が入っています。
+zip にはほかに AI 用のスキル `mps-synth-plugin-skill.zip` も入っていますが、スキルは次の「AI から操作する」のとおりプラグインとして入れるのが基本です。
 
 ## AI から操作する
-Claude に操作方法を教えるスキル `mps-synth-plugin` を用意しています。どれか 1 つの方法で入れてください。
+Claude に操作方法を教えるスキル `mps-synth-plugin` を用意しています。このリポジトリをマーケットプレイスに指定して、プラグイン `mps-synth` として入れてください。claude.ai・Claude Desktop・Claude Code のどれからでも入ります。
 
-- **Claude Code(プラグインとして)**:
+- **claude.ai・Claude Desktop**: 「プラグイン」→「追加」→「マーケットプレイスを追加」→「リポジトリから追加」で `maniax-jp/mps-synth-plugin` を指定し、`mps-synth` をインストールします。アカウントに保存されるので、同じアカウントでサインインした Claude Code でも使えます。
+- **Claude Code**:
   ```
-  /plugin marketplace add maniax-jp/mps-synth-plugin
-  /plugin install mps-synth@maniax-jp-mps-synth-plugin
+  /plugin install mps-synth --marketplace maniax-jp/mps-synth-plugin
   ```
-  (Claude Code 2.1.275 以降なら `/plugin install mps-synth --marketplace maniax-jp/mps-synth-plugin` の 1 行でも入ります)
-- **Claude Code(手で)**: `mps-synth-plugin-skill.zip` を展開し、`mps-synth-plugin` フォルダを `~/.claude/skills/` に置きます。
-- **claude.ai**: 設定の「Skills」で `mps-synth-plugin-skill.zip` をそのままアップロードします。
+  (Claude Code 2.1.275 より前は `/plugin marketplace add maniax-jp/mps-synth-plugin` のあと `/plugin install mps-synth@maniax-jp-mps-synth-plugin`)
+- **zip で入れる(任意)**: プラグインを使わずに手で置きたい場合は、Releases の zip に入っている `mps-synth-plugin-skill.zip` を使います。Claude Code では展開して `mps-synth-plugin` フォルダを `~/.claude/skills/` に、claude.ai では設定の「Skills」でそのままアップロードします。更新は手で入れ直します。
 
 スキルの中の操作スクリプトは Python 3 で動くので、DAW と同じマシンに Python 3 が必要です。
 使い方の例(AIに頼むと内部でこの操作をします):
